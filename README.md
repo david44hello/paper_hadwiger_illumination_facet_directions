@@ -1,0 +1,24 @@
+# Every d-Dimensional Polytope with at Most d+2 Facet Directions Satisfies Hadwiger's (1957) Illumination Conjecture
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-28)  
+**Permanent record:** https://mathpreprints.org/WGNQP.XFDPW  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25724870  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25724869
+
+## Abstract
+
+Hadwiger's illumination conjecture asks whether the boundary of every $d$-dimensional convex body can be illuminated by at most $2^d$ directions, with equality precisely for parallelotopes. We prove this conjecture, including its equality statement, for every real $d$-polytope with at most $d+2$ facet directions, counting parallel facet hyperplanes once (allowing up to $2d+4$ individual facets, with no symmetry, level, or simplicity assumptions). In suitable coordinates, every nonparallelotope in this class is illuminated by one vector in each of $2^d-1$ open orthants, omitting any cube corner with greatest excess beyond the remaining slabs. Assuming every coordinate attains both endpoints on the section, we also establish the conjecture for cube sections equating positively weighted sums with offsets on disjoint blocks, determine the exact illumination number of a single positively weighted hyperplane section of a cube from its binary vertices and a maximum matching of crossing edges, and show that three-level polytopes in which every facet has a parallel opposite facet split affinely into products of segments and such hyperplane sections under a local simplicity condition. We further prove Hadwiger's bound, with equality precisely when the constraint is the entire block-sum image, for compact convex constraints on positively weighted disjoint block sums (normalized to unit maximum weight per block) inside the block-sum image of the cube whenever the constraint contains a translate of a unit cube. Finally, we study cube sections $K = C \cap A^{-1}(Y)$ cut out by a surjective linear measurement map $A \colon \mathbb{R}^d \to \mathbb{R}^r$ and a compact convex body $Y \subset \mathbb{R}^r$. Whenever $Y$ contains a common translate $`c + Z_B`$ of every column-basis box $`Z_B`$ with $c$ in the image of the open cube, we prove $I(K) \le 2^d$, with equality precisely for axis-parallel boxes, and obtain face-omission savings for one or several missing cube faces under additional image or shifted-box hypotheses. Under doubled basis boxes, $I(K)$ equals the minimum number $\tau(K)$ of cube corners hitting every cube face meeting $K$, yielding an exact matching formula and product multiplicativity in ranks one and two, whereas for every dilation factor from one up to but excluding two the ratio $I(K)/\tau(K)$ can grow exponentially in the rank. In rank one without doubling, $I(K) \le (d+1)\tau(K)$ in general, and $I(K) \le (1 + d/(d+2))\tau(K)$ when $c=0$ or $Y$ lies in the image of the cube, with the first bound sharp in every dimension and the second sharp in every even dimension.
+
+## Contents
+
+- `paper/hadwiger_illumination_facet_directions_v1.pdf`: the paper (v1, 17 pages).
+- `paper/hadwiger_illumination_facet_directions_v1.tex`: its LaTeX source.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->
