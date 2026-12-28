@@ -1,0 +1,21 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "SlabsIllumination.Paper.theorem_1_1",
+    "SlabsIllumination.Paper.theorem_1_1_stronger",
+    "SlabsIllumination.Paper.theorem_1_2",
+    "SlabsIllumination.Paper.theorem_1_3",
+    "SlabsIllumination.Paper.theorem_1_3_products",
+    "SlabsIllumination.Paper.theorem_1_4_local",
+    "SlabsIllumination.Paper.theorem_1_4_global",
+    "SlabsIllumination.Paper.theorem_1_4_uniform_count",
+    "SlabsIllumination.Paper.theorem_1_5"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

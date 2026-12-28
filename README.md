@@ -14,11 +14,24 @@ Hadwiger's illumination conjecture asks whether the boundary of every $d$-dimens
 
 - `paper/hadwiger_illumination_facet_directions_v1.pdf`: the paper (v1, 17 pages).
 - `paper/hadwiger_illumination_facet_directions_v1.tex`: its LaTeX source.
+- `lean/`: Lean 4 formalization of Theorems 1.1–1.5 (see [`lean/README.md`](lean/README.md)).
+- `LICENSE`: repository license terms.
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 Verification
+
+Lean source link (when available): https://github.com/david44hello/paper_hadwiger_illumination_facet_directions/tree/main/lean
+
+Partial proof for version 1 of the paper: Lean proves Theorems 1.1–1.5, including the stronger open-orthant form of Theorem 1.1, in nine comparison statements (9 direct, 0 conditional) using only Lean's three standard axioms, verified against their stated Lean declarations with `lake comparator` and independently checked with `nanoda`. No step of the paper's own argument is assumed, no external literature result is assumed, no custom Lean axiom is declared, and no external computer check is used. This proof does not cover Theorems 1.6–1.8, Corollary 1.9, or Theorem 1.10 on general linear measurements of a cube. See [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for exact statements, hypotheses, and verification instructions.
+
+Theorem numbers as in version 1 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_hadwiger_illumination_facet_directions/
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- Lean 4 formalization and repository documentation (`lean/` and root documentation): Copyright (C) Dave Goel 2026–now. All rights reserved. See [`LICENSE`](LICENSE).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
@@ -26,6 +39,7 @@ Hadwiger's illumination conjecture asks whether the boundary of every $d$-dimens
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-28 18:00:29 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-28 18:00 UTC`)
+- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](timestamps/lean_v1/SHA256SUMS.txt) (28 files: lean/) | RFC 3161 (DigiCert): `2026-12-28 17:51:55 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-28 17:51 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
