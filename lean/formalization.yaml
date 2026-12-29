@@ -1,0 +1,246 @@
+version: v0.4
+project:
+  name: "Every d-Dimensional Polytope with at Most d+2 Facet Directions Satisfies Hadwiger's (1957) Illumination Conjecture"
+  description: >-
+    Unconditional Lean 4 formalization of version 2 of the manuscript, proving
+    all 23 introductory results (Theorems 1.1 through 1.21 and Corollaries 1.9,
+    1.22, and 1.23, including the stronger open-orthant form of Theorem 1.1)
+    together with three main structural graph-allocation theorems (Theorems
+    25.4, 27.2, and 28.2) in 35 comparison statements from Mathlib v4.37.1 using
+    only Lean's three standard axioms. Coverage spans real d-polytopes with at
+    most d+2 facet directions, common-value disjoint-block and single-hyperplane
+    cube sections, three-level polytopes with paired facets, convex block-sum
+    and general basis-box carrier bodies, three-slab cube bodies with margin,
+    pair-sum, and parity bounds, four- and m-moving-interval polytopes, sharp
+    one-sided rounding and general m-slab omission and reserve-light theorems,
+    graph allocation polytopes, equal-modulus minor cube sections of rank at
+    most 3, and d+3 facet-direction polytopes with equal-modulus height
+    relations.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.MG, math.CO]
+  msc2020: [52A37, 52B05, 52B11]
+sources:
+- title: "Every d-Dimensional Polytope with at Most d+2 Facet Directions Satisfies Hadwiger's (1957) Illumination Conjecture"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25724869"
+  type: paper
+  relationship: formalizes
+  note: "Version 2 manuscript dated December 29, 2026 (edition DOI 10.5281/zenodo.25733973; TeX SHA-256 e0234e8c68053ba72087b5ee297d0f923515d3d830f6b36230a77c33e4467545)."
+related_formalizations:
+- id: "https://github.com/david44hello/paper_hadwiger_illumination_facet_directions/commit/f297a25a1b525dcb9f9d7e9a43ed43b94604cfd0"
+  relationship: "builds-on"
+  note: "Prior public partial formalization containing the same 12 SlabsIllumination modules for Theorems 1.1–1.5; this package extends it with Theorems 1.6–1.23 and 25.4, 27.2, 28.2."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "Every d-Dimensional Polytope with at Most d+2 Facet Directions Satisfies Hadwiger's (1957) Illumination Conjecture"
+  abstract: >-
+    Unconditional Lean 4 formalization of all 23 introductory results (Theorems
+    1.1–1.21 and Corollaries 1.9, 1.22, 1.23, including the stronger open-orthant
+    form of Theorem 1.1) and three later graph-allocation theorems (Theorems
+    25.4, 27.2, 28.2) of version 2 of the manuscript in 35 comparison
+    statements. The formalization proves Hadwiger's illumination bound I(K) ≤ 2^d
+    with parallelotope equality characterization for all real d-polytopes with at
+    most d+2 facet directions, exact illumination formulas and product
+    multiplicativity for single-hyperplane sections and rank-at-most-2 doubled
+    carrier bodies, local and global simplicity splitting for paired three-level
+    polytopes, basis-box carrier bounds, rank-1 ratios and sharpness, three-slab
+    cube margin, pair-sum, and parity illumination theorems, moving-interval
+    polytope illumination theorems with explicit corner-count savings, sharp
+    one-sided rounding and general m-slab omission and reserve-light theorems,
+    and graph-allocation, equal-modulus minor, and d+3 facet-direction results.
+status:
+  scope: >-
+    All 23 introductory results of version 2 (Theorems 1.1–1.21, Corollaries
+    1.9, 1.22, 1.23, and the stronger form of Theorem 1.1) plus Theorems 25.4,
+    27.2, and 28.2 are proved unconditionally in 35 comparison statements from
+    Mathlib using only Lean's three standard axioms. No external literature
+    result is assumed, no custom axiom is declared, and no external computation
+    is used.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    All 35 compared theorem statements formalize the manuscript's real objects
+    directly on Mathlib v4.37.1 without external hypotheses. Two internal proof
+    steps use self-contained routes: (1) theorem_1_4_uniform_count computes the
+    crossing-edge matching size min(C(m, k), C(m, k + 1)) via an explicit
+    inductive symmetric chain decomposition of the Boolean cube {0, 1}^m rather
+    than biregular edge-counting; and (2) theorem_1_3 proves König's minimax
+    theorem on the crossing cube-edge bipartite graph directly by finite
+    augmenting paths. In theorem_1_3_products, segment factors are stated as
+    unit segments [0, 1], which is equivalent to arbitrary segments by affine
+    rescaling.
+review:
+  status: machine-checked
+  reviewers: []
+alignment:
+  namespace: SlabsIllumination.Paper
+  statements:
+  - source: "Theorem 1.1: every real d-polytope (d ≥ 1) in a finite-dimensional real normed space with at most d+2 facet directions satisfies I(K) ≤ 2^d, with equality iff parallelotope."
+    lean: SlabsIllumination.Paper.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1, stronger form of Theorem 1.1: omitting any maximal-excess cube corner leaves 2^d - 1 strictly inward open-orthant lights in vectorSpan ℝ K illuminating K."
+    lean: SlabsIllumination.Paper.theorem_1_1_stronger
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2: common-value disjoint-block cube section on g ≥ 1 nonempty blocks with positive weights, real offsets, and endpoint attainment satisfies dim K = m - g + 1 and I(K) ≤ 2^(m - g + 1) with equality iff parallelotope."
+    lean: SlabsIllumination.Paper.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, exact count and antipodality: single positive-weight hyperplane cube section with m ≥ 2 and endpoint attainment has I(K) = b + ν and b + ν pairwise antipodal vertices."
+    lean: SlabsIllumination.Paper.theorem_1_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, product multiplicativity: illumination numbers multiply in finite Cartesian products of admissible hyperplane sections and unit segments [0, 1], with I(point) = 1."
+    lean: SlabsIllumination.Paper.theorem_1_3_products
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4, local simplicity splitting: paired three-level d-polytope with a simple vertex and simple edge neighbors splits affinely into unit segments and Theorem 1.3 hyperplane sections, with I(K) ≤ 2^d and equality iff parallelotope."
+    lean: SlabsIllumination.Paper.theorem_1_4_local
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4, global simplicity: if every vertex of such a three-level d-polytope is simple, the section factors can be taken in uniform form ∑ x_i = k + θ (m ≥ 3, integer k with 1 ≤ k ≤ m - 2, 0 < θ < 1)."
+    lean: SlabsIllumination.Paper.theorem_1_4_global
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4, exact count for uniform simple factors: each uniform simple hyperplane section ∑ x_i = k + θ has I(K) = min(C(m, k), C(m, k + 1))."
+    lean: SlabsIllumination.Paper.theorem_1_4_uniform_count
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.5: convex block-sum cube body K = [0, 1]^d ∩ T⁻¹(Y) with Y ⊆ Q containing a translate of [0, 1]^g is d-dimensional with I(K) ≤ 2^d, equality iff Y = Q, and 2^d - 1 open-orthant lights when Y ≠ Q."
+    lean: SlabsIllumination.Paper.theorem_1_5
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.6: carrier body under c + Z_B ⊆ Y has 2^d inward lights giving I(K) ≤ 2^d, equality iff K is an axis-parallel box, and omitting any nonempty disjoint face H with c ± a_i/2 ∈ A(C) on fixed coordinates saves 2^(dim H) lights (automatic when c = 0 or Y ⊆ A(C))."
+    lean: SlabsIllumination.Paper.theorem_1_6
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.7, exact face-hitting count: under c + 2 Z_B ⊆ Y, I(K) = τ(K), and I(K) < 2^d whenever K ≠ C."
+    lean: SlabsIllumination.Paper.theorem_1_7_exact
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.7, sharpness: for every 1 ≤ λ < 2 and r ≥ 1, centered carrier bodies with λ Z_B ⊆ Y exist with I(K) = 3^r and τ(K) = 2^r."
+    lean: SlabsIllumination.Paper.theorem_1_7_sharp
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.8, rank-one ratio bounds: under c + Z_B ⊆ Y in rank 1, I(K) ≤ (d + 1) τ(K), and I(K) ≤ (1 + d/(d + 2)) τ(K) when c = 0 or Y ⊆ A(C)."
+    lean: SlabsIllumination.Paper.theorem_1_8_bounds
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.8, sharpness and products: for every 1 ≤ λ < 2, the general bound is attained in every d ≥ 1, the centered/image-contained bound is attained in every even dimension 2m with ratio 2 - 1/(m + 1), and r-fold block-diagonal products attain (2 - 1/(m + 1))^r."
+    lean: SlabsIllumination.Paper.theorem_1_8_sharp
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.9, small-rank exact matching formula and antipodality: under c + 2 Z_B ⊆ Y with r ≤ 2, I(K) = N + ν_edge (ν_edge = 0 for r = 1) with N + ν_edge pairwise antipodal points."
+    lean: SlabsIllumination.Paper.corollary_1_9_count
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.9, product multiplicativity: illumination numbers multiply in finite Cartesian products of doubled carrier bodies of rank r ≤ 2."
+    lean: SlabsIllumination.Paper.corollary_1_9_products
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.10: simultaneous omission of missing corners S under c + Z_B ⊆ Y saves |S| inward lights under neighbor-free face and shifted basis-box conditions; under c ± a_i ∈ Y for all i, any Hamming-distance-≥ 2 subset S of missing corners may be omitted, and choosing the larger parity class saves at least ⌈|Z|/2⌉ lights."
+    lean: SlabsIllumination.Paper.theorem_1_10
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.11: exists η > 0 such that normalized three-slab cube bodies with |a_{ij}| ≤ 2/3 + η, or |a_{ij}| < 1 and |a_{ij}| + |a_{ik}| ≤ 1 (j ≠ k), satisfy I(K) ≤ 2^d with equality iff K = [0, 1]^d and omitting any maximal-excess corner saves a light when K ≠ [0, 1]^d."
+    lean: SlabsIllumination.Paper.theorem_1_11
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.12: normalized three-slab cube bodies with |a_{ij}| ≤ M_i < 1 (M_i > 0) are illuminated by 2^d inward lights whenever M_i ≤ 8/11 for all i or R_0 + R_1 + R_2 + min R_i > 6 - (min R_i - 1)/20 (R_i = M_i⁻¹)."
+    lean: SlabsIllumination.Paper.theorem_1_12
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.13: normalized four-moving-interval polytopes satisfy I(K) ≤ 2^(d'+1) - ⌈h/6 + f_0/8⌉ with equality I(K) = 2^(d'+1) iff parallelotope when all c_j ≤ min s_i, and I(K) ≤ 2^(d'+1) - ⌈(h + f_0)/3⌉ when all c_j < min s_i."
+    lean: SlabsIllumination.Paper.theorem_1_13
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.14: normalized m-moving-interval polytopes (m ≥ 4) under the weighted spread criterion on independent slope-difference columns satisfy I(K) ≤ 2^(d'+1) with equality iff parallelotope and I(K) + (h + f_0) ≤ 2^(d'+1)."
+    lean: SlabsIllumination.Paper.theorem_1_14
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.15: normalized m-moving-interval polytopes (m ≥ 5, min s_i = 1) under individual and independent-column spread-sum bounds satisfy I(K) ≤ 2^(d'+1) with equality iff parallelotope."
+    lean: SlabsIllumination.Paper.theorem_1_15
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.16, one-sided rounding sufficiency: if W ≤ 1 then every p ∈ [0, 1]^d rounds to a corner b of F(p) with M(b - p) ≤ 1 entrywise (strict if W < 1)."
+    lean: SlabsIllumination.Paper.theorem_1_16_round_stmt
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.16, sharpness: for prescribed column ℓ₁-norm bounds Λ_j ≥ 0, universal weak rounding holds iff every ≤ min(d, m - 1) weights sum to ≤ 1."
+    lean: SlabsIllumination.Paper.theorem_1_16_sharp_stmt
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.17, general slab illumination: normalized m-slab cube body with per-row witnesses at thresholds t_i ∈ (0, 1/2] and W ≤ 1 is illuminated by 2^d inward lights (I(K) ≤ 2^d)."
+    lean: SlabsIllumination.Paper.theorem_1_17_general
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.17, explicit column bounds: for m ≥ 2 and ν = min(d, m - 1), column ℓ₁-norms ≤ (1 + 1/√ν)^2 / max(2, m - 1) (or ≤ (1 + 1/√ν)^2 / 2 with a central point z ∈ K satisfying f_i(z) = 1/2) give 2^d inward lights illuminating K."
+    lean: SlabsIllumination.Paper.theorem_1_17_explicit
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.18: normalized three-slab cube body with v ≥ w ≥ 0, v + w/4 ≤ √(2v), and two-largest column sums ≤ v (and ≤ w on all but at most one column) is illuminated by 2^d inward lights."
+    lean: SlabsIllumination.Paper.theorem_1_18
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.19: simultaneous omission of missing corners Z in m-slab cube bodies with per-row witnesses under scaled column conditions (a) colSumAbs ≤ 1 or (b) W < 1 and colTwoLargest + W_j < 1: any Hamming-distance-≥ 3 subset S ⊆ Z may be omitted (giving I(K) + ⌈|Z|/2^⌈log₂(d+1)⌉⌉ ≤ 2^d and equality iff K = [0, 1]^d); with a common witness and condition (b), any Hamming-distance-≥ 2 subset S ⊆ Z may be omitted, and choosing the larger parity class saves at least ⌈|Z|/2⌉ lights."
+    lean: SlabsIllumination.Paper.theorem_1_19
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.20: common-witness reserve lights and face-hitting bounds for m-slab cube bodies: for each qualifying set of free coordinates E ⊆ J(p), some subface of F(p) free on E has all its corner lights illuminating p; for 1 ≤ r ≤ d, the r-column face-hitting bound; and exact I(K) = τ(K) if every independent column set has absolute row sums ≤ 1 or every independent set S of size ≤ rank(M) satisfies ∑_{j ∈ S} Λ_j ≤ 1."
+    lean: SlabsIllumination.Paper.theorem_1_20
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.21: valid graph allocation polytopes G.body b satisfy dim = G.dim ≥ 1 and Hadwiger under |V| ≤ 6, Few b, non-alternating circular order, Packing 9, or b = total(1/2) with Packing 4 (strict I < 2^d in the packing cases)."
+    lean: SlabsIllumination.Paper.theorem_1_21
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.22: full-range cube section Ax = a with r ≤ 3, independent rows, and equal-modulus nonzero r × r minors has affineDim K = m - r ≥ 1 and satisfies Hadwiger."
+    lean: SlabsIllumination.Paper.corollary_1_22
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.23: real d-polytope (d ≥ 1) with d + 3 facet directions has 3-dimensional height-relation space and satisfies I(K) ≤ 2^d (equality iff parallelotope) when an independent triple of height relations has equal-modulus nonzero 3 × 3 minors."
+    lean: SlabsIllumination.Paper.corollary_1_23
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 25.4: terminal-partition mass bound for Hadwiger on valid graph allocation polytopes G.body b."
+    lean: SlabsIllumination.Paper.theorem_25_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 27.2: spanning-boundary basis selection for valid b with ∑ frac(b) = k ≥ 1: for any F ⊆ G.options b k (terminals b), any boundary-spanning subfamily R ⊆ F preserves realizations on G.body b; and for any terminal subset A ⊆ terminals b whose outside fractional mass is < 1, a boundary basis R of G.options b k A exists, covers G.body b, and satisfies |R| ≤ C(|A| - 1, k - 1)."
+    lean: SlabsIllumination.Paper.theorem_27_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 28.2: disjoint terminal-block fractional packing bound for valid b with 1 ≤ |ι| blocks, ∑ frac(b) = |ι|, fractional-deficit sum < 1, and strict proper-cut slack, giving I < 2^G.dim at packing weight 22/5 with a singleton block or uncovered vertex."
+    lean: SlabsIllumination.Paper.theorem_28_2
+    module: RegistryChallenge
+    status: proved
