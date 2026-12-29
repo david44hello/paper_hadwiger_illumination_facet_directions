@@ -49,9 +49,11 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 
 ## How Anyone Can Independently Verify This Proof
 
+For the original proof files, use a separate checkout of commit 00cbfa9e69a90d23a7958505c27709474b767254 and run these commands from timestamps/lean_v1/ in that checkout.
+
 1. **Check that the artifact files match the signed manifest:**
    ```bash
-   sha256sum -c SHA256SUMS.txt
+   (cd ../.. && sha256sum -c timestamps/lean_v1/SHA256SUMS.txt)
    ```
 2. **Verify the OpenTimestamps Bitcoin proof (no installation required):**
    - Drag and drop `SHA256SUMS.txt` and `SHA256SUMS.txt.ots` onto **https://opentimestamps.org**

@@ -13,3 +13,5 @@ public import SlabsIllumination.UniformSimpleCount
 public import SlabsIllumination.SimpleThreeLevel
 public import SlabsIllumination.ConvexBlocks
 public import SlabsIllumination.Paper.Statements
+public import SlabsIllumination.Paper.StatementsV2
+public import SlabsIllumination.ExamplesV2

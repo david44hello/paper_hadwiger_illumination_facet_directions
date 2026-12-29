@@ -17,6 +17,10 @@ name = "SlabsIllumination"
 globs = ["SlabsIllumination", "SlabsIllumination.+"]
 
 [[lean_lib]]
+name = "Networks"
+globs = ["Networks.+"]
+
+[[lean_lib]]
 name = "RegistryChallenge"
 
 [[lean_lib]]

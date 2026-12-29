@@ -2,3 +2,4 @@
 module
 
 public import SlabsIllumination.Paper.Statements
+public import SlabsIllumination.Paper.StatementsV2

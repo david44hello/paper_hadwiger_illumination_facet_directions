@@ -88,12 +88,15 @@ def library_modules():
     modules = ["SlabsIllumination"]
     if (ROOT / "RegistrySolution.lean").is_file():
         modules.append("RegistrySolution")
-    base = ROOT / "SlabsIllumination"
-    for path in sorted(base.rglob("*.lean")):
-        module = ".".join(path.relative_to(ROOT).with_suffix("").parts)
-        if not NAME.fullmatch(module):
-            raise ValueError(f"Invalid module name for {path.relative_to(ROOT)}")
-        modules.append(module)
+    for sub in ("SlabsIllumination", "Networks"):
+        base = ROOT / sub
+        if not base.is_dir():
+            continue
+        for path in sorted(base.rglob("*.lean")):
+            module = ".".join(path.relative_to(ROOT).with_suffix("").parts)
+            if not NAME.fullmatch(module):
+                raise ValueError(f"Invalid module name for {path.relative_to(ROOT)}")
+            modules.append(module)
     return modules
 
 
